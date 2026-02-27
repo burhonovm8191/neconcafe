@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+<h2>NeconCafe ☕</h2>
+
+<input id="table" placeholder="Рақами миз">
+
+<br><br>
+
+<button onclick="order('Ош',50)">Ош — 50</button><br><br>
+<button onclick="order('Самбуса',15)">Самбуса — 15</button><br><br>
+<button onclick="order('Чой',10)">Чой — 10</button>
+
+<script>
+
+let tg = window.Telegram.WebApp;
+
+function order(food, price){
+
+ let table = document.getElementById("table").value;
+
+ let data = {
+  food: food,
+  price: price,
+  table: table
+ };
+
+ tg.sendData(JSON.stringify(data));
+
+ alert("Фармоиш қабул шуд");
+}
+
+</script>
+
+</body>
+</html>
